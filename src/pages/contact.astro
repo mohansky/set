@@ -1,0 +1,211 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+
+const entry = await getEntry('contact', 'contact');
+const { title, head, info, form } = entry!.data;
+---
+
+<Layout page="contact" title={title} description={head.kicker}>
+  <div class="page-enter">
+    <PageHead {...head} />
+
+    <section class="block">
+      <div class="shell contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">{info.eyebrow}</div>
+          <h2 style="margin-top: 16px; margin-bottom: 28px;">{info.headingTop}<br/>{info.headingBottom}</h2>
+
+          {info.rows.map((row) => {
+            const lines = Array.isArray(row.value) ? row.value : [row.value];
+            const Tag = row.href ? 'a' : 'div';
+            return (
+              <div class="row">
+                <div class="lbl">{row.label}</div>
+                <Tag class="val" {...(row.href ? { href: row.href } : {})}>
+                  {lines.map((line, i) => (
+                    <>{line}{i < lines.length - 1 && <br/>}</>
+                  ))}
+                </Tag>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" novalidate>
+            <div style="margin-bottom: 24px;">
+              <div class="eyebrow">{form.eyebrow}</div>
+              <h3 style="margin-top: 12px; font-size: 22px;">{form.heading}</h3>
+            </div>
+
+            <div class="form-server-error" data-server-error hidden></div>
+
+            <div class="field">
+              <label for="cf-name">Name *</label>
+              <input id="cf-name" type="text" name="name" placeholder="Your full name" required />
+              <div class="err" data-err="name" hidden></div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-email">Email *</label>
+                <input id="cf-email" type="email" name="email" placeholder="you@org.gov.in" required />
+                <div class="err" data-err="email" hidden></div>
+              </div>
+              <div class="field">
+                <label for="cf-phone">Phone *</label>
+                <input id="cf-phone" type="tel" name="phone" placeholder="+91 ..." required />
+                <div class="err" data-err="phone" hidden></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message *</label>
+              <textarea id="cf-message" name="message" placeholder="Tell us about the project, scope, and timeline." required></textarea>
+              <div class="err" data-err="message" hidden></div>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input id="cf-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn-set btn-primary-set" data-submit style="width: 100%; justify-content: center;">
+              <span data-submit-label>{form.submitLabel}</span> <Icon name="arrow" size={14} />
+            </button>
+          </form>
+
+          <div class="success" id="contact-success" hidden>
+            <div class="check">✓</div>
+            <h3 style="font-size: 22px;">{form.success.heading}</h3>
+            <p style="margin-top: 10px;">Thanks, <span id="cf-firstname"></span>. {form.success.body}</p>
+            <button class="btn-set btn-ghost-set" id="cf-reset" style="margin-top: 24px;" type="button">
+              {form.success.resetLabel}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+  }
+  .form-server-error {
+    color: #b04545;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    padding: 10px 12px;
+    border: 1px solid #e8c6c6;
+    background: #fbeded;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+  }
+</style>
+
+<script is:inline define:vars={{ submitLabel: form.submitLabel }}>
+  window.__contactSubmitLabel = submitLabel;
+</script>
+
+<script>
+  import { actions, isInputError } from 'astro:actions';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const success = document.getElementById('contact-success');
+  const firstNameOut = document.getElementById('cf-firstname');
+  const resetBtn = document.getElementById('cf-reset');
+  const submitBtn = form?.querySelector('[data-submit]') as HTMLButtonElement | null;
+  const submitLabel = form?.querySelector('[data-submit-label]') as HTMLElement | null;
+  const serverErrorEl = form?.querySelector('[data-server-error]') as HTMLElement | null;
+  const idleSubmitLabel = (window as unknown as { __contactSubmitLabel?: string }).__contactSubmitLabel ?? 'Send enquiry';
+
+  function showFieldError(field: string, msg: string | null) {
+    const el = form?.querySelector(`[data-err="${field}"]`) as HTMLElement | null;
+    if (!el) return;
+    if (msg) {
+      el.textContent = `— ${msg}`;
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function showServerError(msg: string | null) {
+    if (!serverErrorEl) return;
+    if (msg) {
+      serverErrorEl.textContent = `— ${msg}`;
+      serverErrorEl.hidden = false;
+    } else {
+      serverErrorEl.hidden = true;
+    }
+  }
+
+  function clearAllErrors() {
+    showServerError(null);
+    ['name', 'email', 'phone', 'message'].forEach((f) => showFieldError(f, null));
+  }
+
+  form?.addEventListener('input', (e) => {
+    const target = e.target as HTMLInputElement;
+    if (target?.name) showFieldError(target.name, null);
+    showServerError(null);
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form) return;
+    clearAllErrors();
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+
+    try {
+      const formData = new FormData(form);
+      const { data, error } = await actions.contact(formData);
+
+      if (error) {
+        if (isInputError(error)) {
+          for (const [field, msgs] of Object.entries(error.fields ?? {})) {
+            const msg = Array.isArray(msgs) ? msgs[0] : String(msgs ?? 'Invalid');
+            showFieldError(field, msg);
+          }
+        } else {
+          showServerError(error.message ?? 'Something went wrong. Please try again.');
+        }
+        return;
+      }
+
+      if (firstNameOut) firstNameOut.textContent = data?.firstName ?? '';
+      form.hidden = true;
+      if (success) success.hidden = false;
+    } catch (err) {
+      showServerError('Network error. Please try again.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = idleSubmitLabel;
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (!form) return;
+    form.reset();
+    clearAllErrors();
+    form.hidden = false;
+    if (success) success.hidden = true;
+  });
+</script>

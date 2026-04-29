@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'ghost' | 'teal';
+  arrow?: boolean;
+  arrowSize?: number;
+  class?: string;
+  style?: string;
+}
+
+const {
+  href,
+  label,
+  variant = 'primary',
+  arrow = true,
+  arrowSize = 14,
+  class: className,
+  style,
+} = Astro.props;
+
+const variantClass = `btn-${variant}-set`;
+---
+
+<a class:list={['btn-set', variantClass, className]} href={href} style={style}>
+  {label}{arrow && <> <Icon name="arrow" size={arrowSize} /></>}
+</a>

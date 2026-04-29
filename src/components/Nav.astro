@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import CtaButton from './CtaButton.astro';
+import setLogo from '../assets/set-logo.png';
+
+interface Props {
+  page?: string;
+}
+const { page = 'home' } = Astro.props;
+
+const siteEntry = await getEntry('site', 'site');
+const { links, cta } = siteEntry!.data.nav;
+---
+
+<nav class="nav">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1" />
+
+  <div class="shell nav-inner">
+    <a class="brand" href="/" aria-label="Spatial Edge Technologies — home" title="Spatial Edge Technologies — home">
+      <Image src={setLogo} alt="Spatial Edge Technologies LLP — Precision. Intelligence. Decisions." title="Spatial Edge Technologies LLP — Precision. Intelligence. Decisions." width={640} height={150} densities={[1, 2]} loading="eager" fetchpriority="high" decoding="sync" />
+    </a>
+
+    <div class="nav-links">
+      {links.map((l) => (
+        <a class={`nav-link ${page === l.key ? 'active' : ''}`} href={l.href} title={l.label}>
+          {l.label}
+        </a>
+      ))}
+      <CtaButton href={cta.href} label={cta.label} arrowSize={13} style="margin-left: 10px;" />
+    </div>
+
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu" role="button" tabindex="0">
+      <svg class="burger-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 7h18M3 12h18M3 17h18" />
+      </svg>
+      <svg class="burger-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </label>
+  </div>
+
+  <div class="nav-mobile">
+    <div class="shell nav-mobile-inner">
+      {links.map((l) => (
+        <a class={`nav-mobile-link ${page === l.key ? 'active' : ''}`} href={l.href} title={l.label}>{l.label}</a>
+      ))}
+      <CtaButton href={cta.href} label={cta.label} arrowSize={13} class="nav-mobile-cta" />
+    </div>
+  </div>
+</nav>
+
+<style>
+  .brand img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  /* visually-hidden checkbox that drives the mobile menu */
+  .nav-toggle {
+    position: absolute;
+    width: 1px; height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px; height: 40px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    color: var(--color-navy);
+    cursor: pointer;
+    transition: background .15s ease;
+    background: #fff;
+  }
+  .nav-burger:hover { background: var(--color-bg-tint); }
+  .nav-burger .burger-close { display: none; }
+
+  .nav-mobile {
+    display: none;
+    border-top: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+  }
+  .nav-mobile-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 32px 24px;
+  }
+  .nav-mobile-link {
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    border-radius: var(--radius-md);
+    transition: all .15s ease;
+  }
+  .nav-mobile-link:hover { color: var(--color-navy); background: var(--color-bg-tint); }
+  .nav-mobile-link.active { color: var(--color-navy); background: var(--color-bg-soft); }
+  .nav-mobile-cta {
+    margin-top: 12px;
+    justify-content: center;
+  }
+
+  /* mobile breakpoint */
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .nav-burger { display: inline-flex; }
+
+    /* checkbox controls panel + icon */
+    .nav-toggle:checked ~ .nav-mobile { display: block; }
+    .nav-toggle:checked ~ .nav-inner .nav-burger .burger-open { display: none; }
+    .nav-toggle:checked ~ .nav-inner .nav-burger .burger-close { display: block; }
+  }
+  @media (max-width: 600px) {
+    .nav-mobile-inner { padding: 12px 20px 20px; }
+  }
+</style>

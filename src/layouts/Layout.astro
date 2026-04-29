@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import StructuredData from '../components/StructuredData.astro';
+import interRegular from '../assets/fonts/inter-v20-latin-regular.woff2?url';
+import interSemibold from '../assets/fonts/inter-v20-latin-600.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  page?: string;
+}
+const {
+  title = 'Spatial Edge Technologies — Precision · Intelligence · Decisions',
+  description,
+  page = 'home',
+} = Astro.props;
+
+const pagePath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    {description && <meta name="description" content={description} />}
+    <link rel="preload" href={interRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interSemibold} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <StructuredData pageTitle={title} pageDescription={description} pagePath={pagePath} />
+  </head>
+  <body>
+    <Nav page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,39 @@
+title: "Industries — Spatial Edge Technologies"
+
+head:
+  crumbPrefix: Where we work
+  crumbCurrent: Industries
+  headingTop: Seven sectors.
+  headingBottom: One technology partner.
+  kicker: "Our work spans government, infrastructure, and resource-driven enterprise — wherever spatial decisions carry weight."
+
+industries:
+  - name: Government & Public Sector
+    description: "Statewide programs, e-governance, citizen services."
+  - name: Smart Cities & Urban Governance
+    description: "Integrated city operations, urban dashboards."
+  - name: "Utilities — Water, Power, Transport"
+    description: "Network mapping, outage analytics, asset modeling."
+  - name: Land Records & Survey
+    description: "Cadastral systems, parcel mapping, registry workflows."
+  - name: Infrastructure & Urban Planning
+    description: "Master plans, scenario modeling, approvals."
+  - name: Mining & Natural Resources
+    description: "Resource mapping, environmental monitoring."
+  - name: Disaster Management & Defence
+    description: "Risk modeling, real-time response, situational awareness."
+
+focusSection:
+  eyebrow: "Sector focus · India"
+  headingTop: Built for public
+  headingBottom: and enterprise realities.
+  description: "Procurement cycles, multi-stakeholder coordination, regulatory constraints, low-connectivity field environments — these aren't edge cases for us. They're the default."
+  items:
+    - title: Public-sector ready
+      description: "Tender-grade documentation, GeM-compatible workflows, audit trails."
+    - title: Multi-tier deployment
+      description: "Cloud, on-premise, hybrid — with state data residency in mind."
+    - title: Regional language UX
+      description: "UI surfaces designed for multi-lingual operator teams."
+    - title: Long support windows
+      description: "Engagement models that span election cycles, not quarters."

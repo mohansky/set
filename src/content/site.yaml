@@ -1,0 +1,76 @@
+brand:
+  name: Spatial Edge Technologies
+  fullName: Spatial Edge Technologies LLP
+  tagline: Precision-driven geospatial, software, and infrastructure solutions for government and enterprise.
+  defaultTitle: "Spatial Edge Technologies — Precision · Intelligence · Decisions"
+
+organization:
+  legalName: Spatial Edge Technologies LLP
+  url: https://spatialedgetechnologies.com
+  logo: https://spatialedgetechnologies.com/favicon.svg
+  email: info@spatialedgetechnologies.com
+  address:
+    streetAddress: "No. 606-B, Ground Floor, 2nd Stage, Bogadi Main Road, Bogadi"
+    addressLocality: Mysuru
+    addressRegion: Karnataka
+    postalCode: "570026"
+    addressCountry: IN
+  geo:
+    latitude: 12.2958
+    longitude: 76.6394
+  areaServed:
+    - India
+    - Worldwide
+  knowsAbout:
+    - Geospatial Intelligence
+    - GIS Application Development
+    - Enterprise GIS Architecture
+    - Infrastructure Analytics
+    - System Integration
+    - GeoAI and Spatial Analytics
+    - Digital Twin and Real-Time Command Systems
+    - Smart Governance Systems
+    - Land Records and Digital Cadastre
+  sameAs: []
+
+nav:
+  links:
+    - { key: home, label: Home, href: / }
+    - { key: about, label: About, href: /about }
+    - { key: services, label: Services, href: /services }
+    - { key: solutions, label: Solutions, href: /solutions }
+    - { key: industries, label: Industries, href: /industries }
+    - { key: contact, label: Contact, href: /contact }
+  cta:
+    label: Get in touch
+    href: /contact
+
+footer:
+  brand:
+    title: Spatial Edge Technologies LLP
+    description: Precision-driven geospatial, software, and infrastructure solutions for government and enterprise.
+    coords: "12.2958° N  ·  76.6394° E"
+  columns:
+    - title: Company
+      links:
+        - { label: About, href: /about }
+        - { label: Services, href: /services }
+        - { label: Solutions, href: /solutions }
+        - { label: Industries, href: /industries }
+    - title: Capabilities
+      links:
+        - { label: Geospatial Intelligence, href: /services }
+        - { label: GIS Application Dev, href: /services }
+        - { label: System Integration, href: /services }
+        - { label: Digital Twin, href: /services }
+  contact:
+    title: Contact
+    lines:
+      - Mysuru, Karnataka 570026
+      - India
+    cta:
+      label: "Enquire now →"
+      href: /contact
+  bottom:
+    copyright: "© 2026 Spatial Edge Technologies LLP"
+    rights: All rights reserved

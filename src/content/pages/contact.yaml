@@ -1,0 +1,34 @@
+title: "Contact — Spatial Edge Technologies"
+
+head:
+  crumbPrefix: Reach out
+  crumbCurrent: Contact
+  headingTop: "Let's map the path"
+  headingBottom: from problem to platform.
+  kicker: "Tell us about the challenge — a procurement, a pilot, a long-running program. We'll respond within two business days."
+
+info:
+  eyebrow: Get in touch
+  headingTop: How to 
+  headingBottom: reach us.
+  rows:
+    - label: Office
+      type: text
+      value:
+        - "No. 606-B, Ground Floor"
+        - "2nd Stage, Bogadi Main Road"
+        - "Bogadi, Mysuru"
+        - "Karnataka — 570026, India"
+    - label: Email
+      type: email
+      value: info@spatialedgetechnologies.com
+      href: "mailto:info@spatialedgetechnologies.com"
+
+form:
+  eyebrow: Enquire now
+  heading: Send us a brief.
+  submitLabel: Send enquiry
+  success:
+    heading: Enquiry received.
+    body: "We'll be in touch within two business days."
+    resetLabel: Send another

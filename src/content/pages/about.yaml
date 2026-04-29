@@ -1,0 +1,49 @@
+title: "About — Spatial Edge Technologies"
+
+head:
+  crumbPrefix: Company
+  crumbCurrent: About us
+  headingTop: "A technology-driven company,"
+  headingBottom: built around spatial intelligence.
+  kicker: "We help organizations leverage spatial data to improve planning, execution, and governance — through intelligent, scalable solutions that meet the realities of public and enterprise systems."
+
+intro:
+  eyebrow: Who we are
+  headingLines:
+    - We sit at the intersection
+    - of geospatial, software,
+    - and infrastructure.
+  paragraphs:
+    - "Spatial Edge Technologies is a technology-driven company specializing in geospatial intelligence, software solutions, and infrastructure systems. We design platforms that make spatial data legible, accountable, and actionable for the teams that run cities, utilities, and public systems."
+    - "Our work spans the full lifecycle — from data acquisition and engineering, through GIS applications and enterprise integration, to long-term operations and decision support."
+
+vision:
+  label: "— Vision"
+  heading: "Precision-driven decisions, at every scale."
+  body: "To be a leading provider of intelligent geospatial and infrastructure solutions enabling precision-driven decision-making across government and enterprise."
+
+mission:
+  label: "— Mission"
+  heading: Four commitments we measure ourselves against.
+  items:
+    - Deliver scalable GIS-based platforms
+    - Enable intelligent infrastructure systems
+    - Integrate technology with real-world operations
+    - Drive measurable impact through data
+
+principles:
+  eyebrow: Operating principles
+  heading: Our Approach
+  items:
+    - title: Outcome-oriented delivery
+      description: "We focus on enabling informed decision-making and measurable impact, beyond the delivery of outputs."
+    - title: Standards-based integration
+      description: "We adopt open standards to ensure interoperability across systems, departments, and existing government platforms."
+    - title: End-to-end accountability
+      description: "From project initiation to long-term operations and maintenance, we remain accountable for performance and outcomes."
+    - title: Field-proven engineering
+      description: "Solutions are designed for real-world deployment, including remote locations, low-bandwidth environments, and field operations."
+    - title: Trusted and traceable data
+      description: "All data assets are managed with full lineage, ensuring transparency, auditability, and compliance with governance standards."
+    - title: Decision-ready systems
+      description: "We deliver systems that empower administrators and decision-makers to act with clarity, speed, and confidence."

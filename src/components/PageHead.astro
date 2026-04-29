@@ -1,0 +1,20 @@
+---
+interface Props {
+  crumbPrefix: string;
+  crumbCurrent: string;
+  headingTop: string;
+  headingBottom: string;
+  kicker: string;
+}
+
+const { crumbPrefix, crumbCurrent, headingTop, headingBottom, kicker } = Astro.props;
+---
+
+<div class="page-head">
+  <div class="hero-grid-bg"></div>
+  <div class="shell" style="position: relative;">
+    <div class="crumb">{crumbPrefix} / <b>{crumbCurrent}</b></div>
+    <h1>{headingTop}<br/>{headingBottom}</h1>
+    <p class="kicker">{kicker}</p>
+  </div>
+</div>

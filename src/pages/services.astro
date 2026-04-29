@@ -1,0 +1,75 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const entry = await getEntry('services', 'services');
+const { title, head, services, phasesSection } = entry!.data;
+---
+
+<Layout page="services" title={title} description={head.kicker}>
+  <div class="page-enter">
+    <PageHead {...head} />
+
+    <section class="block">
+      <div class="shell">
+        <div class="svc-grid">
+          {services.map((s) => (
+            <div class="svc-card">
+              <div class="icon"><Icon name={s.icon} /></div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="block tinted">
+      <div class="shell">
+        <SectionHead
+          eyebrow={phasesSection.eyebrow}
+          headingTop={phasesSection.heading}
+          description={phasesSection.description}
+        />
+        <div class="phases">
+          {phasesSection.phases.map((p, i) => (
+            <div class={`phase-cell ${i < phasesSection.phases.length - 1 ? 'has-divider' : ''}`}>
+              <div class="phase-num" aria-hidden="true">PHASE 0{i + 1}</div>
+              <h3 style="margin-top: 10px; font-size: 16px;">{p.title}</h3>
+              <p style="margin-top: 8px; font-size: 13px;">{p.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--color-line);
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .phase-cell { padding: 28px; }
+  .phase-cell.has-divider { border-right: 1px solid var(--color-line); }
+  .phase-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-teal);
+    letter-spacing: 0.16em;
+  }
+  @media (max-width: 980px) {
+    .phases { grid-template-columns: repeat(2, 1fr); }
+    .phase-cell.has-divider { border-right: none; border-bottom: 1px solid var(--color-line); }
+  }
+  @media (max-width: 600px) {
+    .phases { grid-template-columns: 1fr; }
+  }
+</style>

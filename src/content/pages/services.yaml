@@ -1,0 +1,44 @@
+title: "Services — Spatial Edge Technologies"
+
+head:
+  crumbPrefix: What we do
+  crumbCurrent: Services
+  headingTop: Six service lines.
+  headingBottom: End-to-end delivery.
+  kicker: "Composable services that span the geospatial lifecycle — engaged independently, or stitched together into a long-running engagement."
+
+services:
+  - icon: globe
+    title: Geospatial Intelligence
+    desc: "GIS mapping, spatial analytics, remote sensing, and data engineering."
+  - icon: layers
+    title: GIS Application Development
+    desc: "Web and mobile GIS applications, dashboards, and enterprise platforms."
+  - icon: cube
+    title: Infrastructure Analytics
+    desc: "Asset mapping, utility modeling, urban planning, and digital twin systems."
+  - icon: link
+    title: System Integration
+    desc: "GIS integration with enterprise systems, IoT, and infrastructure platforms."
+  - icon: chip
+    title: Software & Hardware
+    desc: "Software deployment, IT infrastructure setup, and hardware supply."
+  - icon: spark
+    title: Consulting & Advisory
+    desc: "Smart governance, GIS transformation, and infrastructure digitization."
+
+phasesSection:
+  eyebrow: Engagement model
+  heading: How a project unfolds.
+  description: "We adapt to procurement realities — but most engagements move through these five phases."
+  phases:
+    - title: Discover
+      description: "Stakeholder mapping, current-state audit, success metrics."
+    - title: Architect
+      description: "Reference architecture, data model, integration map."
+    - title: Build
+      description: "Iterative delivery — data, applications, integrations."
+    - title: Operate
+      description: "Hand-over, training, SLAs, support windows."
+    - title: Evolve
+      description: "Roadmap, capability expansion, capacity transfer."

@@ -1,0 +1,63 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const entry = await getEntry('industries', 'industries');
+const { title, head, industries, focusSection } = entry!.data;
+
+const empties = 7 - (industries.length % 7);
+---
+
+<Layout page="industries" title={title} description={head.kicker}>
+  <div class="page-enter">
+    <PageHead {...head} />
+
+    <section class="block">
+      <div class="shell">
+        <div class="ind-grid">
+          {industries.map((ind, i) => (
+            <div class="ind-cell">
+              <div class="num" aria-hidden="true">I·0{i + 1}</div>
+              <div style="font-size: 12.5px; color: var(--color-ink-2); line-height: 1.45;">{ind.description}</div>
+              <div class="name">{ind.name}</div>
+            </div>
+          ))}
+          {Array.from({ length: empties }).map(() => (
+            <div class="ind-cell" style="background: var(--color-bg-soft);"></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="block tinted">
+      <div class="shell">
+        <SectionHead
+          eyebrow={focusSection.eyebrow}
+          headingTop={focusSection.headingTop}
+          headingBottom={focusSection.headingBottom}
+          description={focusSection.description}
+        />
+        <div class="grid-divider focus-grid">
+          {focusSection.items.map((f) => (
+            <div>
+              <h3 style="font-size: 15px;">{f.title}</h3>
+              <p style="margin-top: 8px; font-size: 13px;">{f.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .focus-grid { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 980px) {
+    .focus-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .focus-grid { grid-template-columns: 1fr; }
+  }
+</style>

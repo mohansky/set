@@ -1,0 +1,100 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  pageTitle?: string;
+  pageDescription?: string;
+  pagePath?: string;
+}
+
+const { pageTitle, pageDescription, pagePath } = Astro.props;
+
+const siteEntry = await getEntry('site', 'site');
+const { brand, organization: org } = siteEntry!.data;
+
+const baseUrl = org.url.replace(/\/$/, '');
+const pageUrl = pagePath ? `${baseUrl}${pagePath.startsWith('/') ? pagePath : `/${pagePath}`}` : baseUrl;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${baseUrl}/#organization`,
+  name: brand.name,
+  legalName: org.legalName,
+  url: baseUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: org.logo,
+  },
+  description: brand.tagline,
+  email: org.email,
+  ...(org.telephone && { telephone: org.telephone }),
+  ...(org.foundingDate && { foundingDate: org.foundingDate }),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: org.address.streetAddress,
+    addressLocality: org.address.addressLocality,
+    addressRegion: org.address.addressRegion,
+    postalCode: org.address.postalCode,
+    addressCountry: org.address.addressCountry,
+  },
+  location: {
+    '@type': 'Place',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: org.geo.latitude,
+      longitude: org.geo.longitude,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: org.address.streetAddress,
+      addressLocality: org.address.addressLocality,
+      addressRegion: org.address.addressRegion,
+      postalCode: org.address.postalCode,
+      addressCountry: org.address.addressCountry,
+    },
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: org.email,
+    ...(org.telephone && { telephone: org.telephone }),
+    areaServed: org.areaServed,
+    availableLanguage: ['English'],
+  },
+  areaServed: org.areaServed.map((a) => ({ '@type': a === 'Worldwide' ? 'Place' : 'Country', name: a })),
+  knowsAbout: org.knowsAbout,
+  ...(org.sameAs.length > 0 && { sameAs: org.sameAs }),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${baseUrl}/#website`,
+  url: baseUrl,
+  name: brand.name,
+  description: brand.tagline,
+  publisher: { '@id': `${baseUrl}/#organization` },
+  inLanguage: 'en',
+};
+
+const webPageSchema = pageTitle
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageTitle,
+      ...(pageDescription && { description: pageDescription }),
+      isPartOf: { '@id': `${baseUrl}/#website` },
+      about: { '@id': `${baseUrl}/#organization` },
+      inLanguage: 'en',
+    }
+  : null;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+{webPageSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+)}

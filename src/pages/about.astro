@@ -1,0 +1,72 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+
+const entry = await getEntry('about', 'about');
+const { title, head, intro, vision, mission, principles } = entry!.data;
+---
+
+<Layout page="about" title={title} description={head.kicker}>
+  <div class="page-enter">
+    <PageHead {...head} />
+
+    <section class="block">
+      <div class="shell about-grid">
+        <div>
+          <div class="eyebrow">{intro.eyebrow}</div>
+          <h2 style="margin-top: 16px;">
+            {intro.headingLines.map((line, i) => (
+              <>{line}{i < intro.headingLines.length - 1 && <br/>}</>
+            ))}
+          </h2>
+          {intro.paragraphs.map((p, i) => (
+            <p style={`margin-top: ${i === 0 ? 24 : 16}px; font-size: 16px;`}>{p}</p>
+          ))}
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="vm-card">
+            <div class="lbl">{vision.label}</div>
+            <h3>{vision.heading}</h3>
+            <p>{vision.body}</p>
+          </div>
+          <div class="vm-card dark">
+            <div class="lbl">{mission.label}</div>
+            <h3>{mission.heading}</h3>
+            <ul class="mission-list">
+              {mission.items.map((m, i) => (
+                <li><span class="ix" aria-hidden="true">M·0{i + 1}</span><span>{m}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tinted">
+      <div class="shell">
+        <div class="eyebrow">{principles.eyebrow}</div>
+        <h2 style="margin-top: 16px; margin-bottom: 40px;">{principles.heading}</h2>
+        <div class="grid-divider principles-grid">
+          {principles.items.map((p) => (
+            <div>
+              <h3 style="font-size: 16px;">{p.title}</h3>
+              <p style="margin-top: 10px; font-size: 13.5px;">{p.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .principles-grid { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 980px) {
+    .principles-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .principles-grid { grid-template-columns: 1fr; }
+  }
+</style>

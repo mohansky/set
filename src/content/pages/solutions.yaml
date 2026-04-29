@@ -1,0 +1,38 @@
+title: "Solutions — Spatial Edge Technologies"
+
+head:
+  crumbPrefix: What we deliver
+  crumbCurrent: Solutions
+  headingTop: "Ready-to-deploy platforms,"
+  headingBottom: tailored to your context.
+  kicker: "Five productized solution lines, each grounded in real public-sector and enterprise deployments. Configure, integrate, operate."
+
+solutions:
+  - title: Smart Governance Systems
+    description: "Enable data-driven decision-making across government departments."
+    href: /contact
+  - title: Digital Infrastructure Platforms
+    description: "Integrated systems for planning, monitoring, and execution."
+    href: /contact
+  - title: Spatial Decision Systems
+    description: "Advanced dashboards and analytics for operational intelligence."
+    href: /contact
+  - title: Asset & Utility Management
+    description: "End-to-end lifecycle management using geospatial intelligence."
+    href: /contact
+  - title: Field Operations Systems
+    description: "Mobile-enabled workforce and asset tracking solutions."
+    href: /contact
+
+bottom:
+  eyebrow: Selecting a solution
+  heading: Not sure which fits?
+  body: "Most engagements blend two or three of these. Start with the outcome you need — we'll map it back to the solutions and capabilities that get you there."
+  cta: { label: Talk to our team, href: /contact }
+  matrixLabel: "Decision matrix · indicative"
+  matrix:
+    - { need: "Department-wide visibility", start: "Smart Governance" }
+    - { need: "Multi-system planning view", start: "Digital Infrastructure" }
+    - { need: "Operational dashboards", start: "Spatial Decision" }
+    - { need: "Utility / asset programs", start: "Asset & Utility Mgmt" }
+    - { need: "Field crew enablement", start: "Field Operations" }

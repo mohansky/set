@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+
+const siteEntry = await getEntry('site', 'site');
+const { brand, columns, contact, bottom } = siteEntry!.data.footer;
+---
+
+<footer class="set-footer">
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>{brand.title}</h3>
+        <p>{brand.description}</p>
+        <p class="foot-coords">{brand.coords}</p>
+      </div>
+      {columns.map((col) => (
+        <div>
+          <h3>{col.title}</h3>
+          <ul>
+            {col.links.map((l) => (
+              <li><a href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div>
+        <h3>{contact.title}</h3>
+        <ul>
+          {contact.lines.map((line) => (<li>{line}</li>))}
+          <li><a href={contact.cta.href}>{contact.cta.label}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>{bottom.copyright}</span>
+      <span>{bottom.rights}</span>
+    </div>
+  </div>
+</footer>

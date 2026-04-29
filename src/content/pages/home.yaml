@@ -1,0 +1,155 @@
+title: "Spatial Edge Technologies — Precision · Intelligence · Decisions"
+
+hero:
+  eyebrow: "Geospatial · Software · Infrastructure"
+  headingTop: "Precision at the"
+  headingBottom: "edge of decision."
+  lead: "Spatial Edge Technologies delivers end-to-end geospatial, software, and infrastructure solutions that enable intelligent decision-making across government and enterprise systems."
+  ctaPrimary: { label: Explore solutions, href: /services }
+  ctaSecondary: { label: Get in touch, href: /contact }
+  stats:
+    - { num: "9", label: Capability domains }
+    - { num: "7", label: Industries served }
+    - { num: "E2E", label: Lifecycle delivery }
+
+pipelineSection:
+  eyebrow: What we do
+  headingTop: A full-spectrum geospatial
+  headingBottom: and technology partner.
+  description: "We provide complete lifecycle solutions — from raw spatial data, through engineering and applications, to integration, operations, and the decision systems that move organizations forward."
+  steps:
+    - Data
+    - Engineering
+    - Applications
+    - Integration
+    - Operations
+    - Decisions
+
+capabilitiesSection:
+  eyebrow: Capabilities
+  headingTop: Nine Domains.
+  headingBottom: "One Mission-Critical Geospatial & Infrastructure Stack."
+  description: "We architect, integrate, and operationalize geospatial systems that connect survey-grade field data, engineering workflows, and executive command dashboards — delivering reliable, scalable decision infrastructure for government and enterprise."
+  items:
+    - title: Geospatial Data Engineering
+      items:
+        - High-volume spatial ETL pipelines and data orchestration
+        - "Parcel, utility, and infrastructure data modeling at scale"
+        - QA/QC frameworks with audit-ready validation workflows
+        - "Enterprise geodatabases (versioning, replication, performance tuning)"
+    - title: Survey & Field Data Systems
+      items:
+        - "DGPS, drone, LiDAR, and mobile-based acquisition pipelines"
+        - Offline-first survey and inspection applications
+        - Ground control validation and accuracy enhancement
+        - Seamless field-to-enterprise data synchronization
+    - title: Enterprise GIS Architecture
+      items:
+        - "ArcGIS Enterprise architecture (on-prem / cloud / hybrid)"
+        - "Multi-node, high-availability deployments with failover"
+        - "Role-based access control, security, and data governance"
+        - State-scale system design and performance optimization
+    - title: Infrastructure & Utility Systems
+      items:
+        - "Water, sewerage, stormwater, and utility network mapping"
+        - Asset lifecycle tracking and network intelligence models
+        - Operational analytics for maintenance and service delivery
+        - Engineering-grade systems for planning and execution
+    - title: Land Records & Digital Cadastre
+      items:
+        - Parcel fabric creation and cadastral data systems
+        - Mutation workflows with validation and audit trails
+        - DGPS-based boundary correction and reconciliation
+        - Centralized dashboards for district/state monitoring
+    - title: GeoAI & Advanced Analytics
+      items:
+        - Satellite and drone-based change detection pipelines
+        - Land use / land cover classification and modeling
+        - Automated feature extraction and spatial intelligence
+        - "Predictive analytics for planning, risk, and governance"
+    - title: Enterprise System Integration
+      items:
+        - "GIS integration with ERP, SCADA, BIM, IoT, and MIS"
+        - Spatial enablement of legacy and departmental systems
+        - API-driven interoperability and data exchange layers
+        - "Unified, cross-departmental data ecosystems"
+    - title: Digital Twin & Real-Time Command Systems
+      items:
+        - Infrastructure digital twins with live telemetry integration
+        - IoT and sensor-based monitoring frameworks
+        - "3D visualization, simulation, and scenario modeling"
+        - Command and control dashboards for decision-makers
+    - title: "Advisory, DPR & Program Execution"
+      items:
+        - GIS transformation strategy and architecture roadmaps
+        - DPRs aligned to government funding and approval frameworks
+        - BoQ/BoM preparation with technical and financial structuring
+        - "Program management, capacity building, and deployment oversight"
+
+whySection:
+  eyebrow: Why Spatial Edge
+  headingTop: Built for outcomes,
+  headingBottom: not deliverables.
+  description: "We own the path from raw geospatial data to operational decision systems — so every layer of the stack is tuned for the same outcome."
+  items:
+    - End-to-end ownership from data to decision systems
+    - Strong integration of GIS, software, and infrastructure
+    - Proven capability in government and enterprise
+    - Scalable, future-ready system architecture
+    - Focus on actionable, data-driven decisions
+
+internationalSection:
+  eyebrow: International capabilities
+  headingTop: Cross-Border Program Delivery
+  description: "We support international engagements through structured delivery models."
+  items:
+    - title: Multi-Country Deployment Capability
+      items:
+        - Design and rollout of GIS systems across multiple regions
+        - Standardized architecture with localized configurations
+        - Centralized monitoring with distributed execution
+    - title: Standards & Interoperability Alignment
+      items:
+        - Support for OGC-compliant data and services
+        - Alignment with global spatial data standards and formats
+        - Interoperability across heterogeneous systems and vendors
+    - title: Cloud & Remote Deployment Models
+      items:
+        - "Cloud-based GIS deployment (AWS, Azure, hybrid environments)"
+        - Secure remote implementation and support
+        - Scalable infrastructure for international programs
+    - title: Data Localization & Compliance Awareness
+      items:
+        - Adaptation to country-specific data policies and governance
+        - Role-based access control and secure data handling
+        - Deployment aligned with local regulatory environments
+    - title: Distributed Team Execution
+      items:
+        - Remote and hybrid delivery models
+        - "Coordination with local partners, agencies, and contractors"
+        - Structured communication and reporting frameworks
+
+deliverySection:
+  eyebrow: Delivery approach
+  headingTop: A structured implementation model.
+  description: "We follow a structured implementation model suitable for international projects."
+  steps:
+    - Requirement Understanding & System Design
+    - Architecture & Data Framework Setup
+    - Application Development & Integration
+    - Deployment & Testing
+    - Training & Knowledge Transfer
+    - Support & System Stabilization
+
+partnershipSection:
+  eyebrow: Partnership
+  headingTop: Partnership & Collaboration.
+  description: "We collaborate with system integrators, consultants, and local implementation partners to support project delivery across regions."
+
+ctaSection:
+  eyebrow: Start a conversation
+  headingTop: Have a geospatial
+  headingBottom: challenge in mind?
+  description: "Share your geospatial, infrastructure, or governance challenge. We will help define the right architecture, solution approach, and implementation roadmap."
+  primary: { label: Send an enquiry, href: /contact }
+  secondary: { label: Read about us, href: /about }
